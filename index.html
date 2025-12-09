@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -37,7 +36,7 @@
 <input id="alpha" type="number" step="0.001" value="0.025">
 
 <label>検出力（power）</label>
-<input id="power" type="number" step="0.01" value="0.8">
+<input id="power" type="number" step="0.01" value="0.80">
 
 <button onclick="calc()">計算する</button>
 
@@ -50,14 +49,19 @@ async function calc() {
   const alpha = document.getElementById("alpha").value;
   const power = document.getElementById("power").value;
 
-  const url = "https://sample-size-binomial-exact-one-arm.onrender.com/sample_size"
-            + `?p0=${p0}&p1=${p1}&alpha=${alpha}&power=${power}`;
+  const url =
+    "https://sample-size-binomial-exact-one-arm.onrender.com/sample_size" +
+    `?p0=${p0}&p1=${p1}&alpha=${alpha}&power=${power}`;
 
-  const response = await fetch(url);
-  const json = await response.json();
-
-  document.getElementById("result").innerHTML =
-    `必要症例数 (n★) = <span style="color:blue">${json.n_star}</span>`;
+  try {
+    const response = await fetch(url);
+    const json = await response.json();
+    document.getElementById("result").innerHTML =
+      `必要症例数 (n★) = <span style="color:blue">${json.n_star}</span>`;
+  } catch (e) {
+    document.getElementById("result").innerHTML =
+      `<span style="color:red">エラーが発生しました：${e}</span>`;
+  }
 }
 </script>
 
